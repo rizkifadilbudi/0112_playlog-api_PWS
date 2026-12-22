@@ -1,0 +1,168 @@
+<mxfile host="app.diagrams.net" modified="2026-12-22T13:40:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="playlog-usecase" name="Use Case - PlayLog API">
+    <mxGraphModel dx="1422" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="940" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="uc_title" value="&lt;b style=&quot;font-size:18px&quot;&gt;PlayLog API — Use Case Diagram&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#dbeafe&quot;&gt;Tracker Backlog Game &amp;amp; Review Komunitas (Role-Based REST API)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e3a5f;strokeColor=#0f172a;fontColor=#ffffff;align=center;verticalAlign=middle;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1200" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- System Boundary -->
+        <mxCell id="sys_boundary" value="&lt;b style=&quot;font-size:14px&quot;&gt;PlayLog API System (Express.js + PostgreSQL + JWT)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#1e3a5f;strokeWidth=2;verticalAlign=top;align=center;spacingTop=10;fontColor=#1e3a5f;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="220" y="95" width="840" height="805" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ACTORS ==================== -->
+        <!-- Guest -->
+        <mxCell id="actor_guest" value="&lt;b&gt;Guest&lt;/b&gt;&lt;br&gt;(Publik)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#e2e8f0;strokeColor=#334155;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="85" y="185" width="40" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- User / Gamer -->
+        <mxCell id="actor_user" value="&lt;b&gt;User / Gamer&lt;/b&gt;&lt;br&gt;(Role: user)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#dbeafe;strokeColor=#1d4ed8;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="85" y="595" width="40" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Admin -->
+        <mxCell id="actor_admin" value="&lt;b&gt;Admin&lt;/b&gt;&lt;br&gt;(Role: admin)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fef3c7;strokeColor=#b45309;strokeWidth=2;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="385" width="40" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== TOP-LEFT: PUBLIC / GUEST USE CASES ==================== -->
+        <mxCell id="uc01" value="&lt;b&gt;UC01&lt;/b&gt;&lt;br&gt;Register Akun" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#475569;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="275" y="140" width="230" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc02" value="&lt;b&gt;UC02&lt;/b&gt;&lt;br&gt;Cari &amp;amp; Lihat Katalog Game / Genre" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#475569;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="275" y="215" width="230" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc03" value="&lt;b&gt;UC03&lt;/b&gt;&lt;br&gt;Cari &amp;amp; Baca Review Komunitas" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#475569;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="275" y="290" width="230" height="54" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CENTER: AUTHENTICATION (SHARED) ==================== -->
+        <mxCell id="uc04" value="&lt;b&gt;UC04&lt;/b&gt;&lt;br&gt;Login &amp;amp; Refresh JWT Token" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0369a1;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="520" y="375" width="240" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc05" value="&lt;b&gt;UC05&lt;/b&gt;&lt;br&gt;Logout / Revoke Refresh Token" style="ellipse;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0369a1;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="520" y="450" width="240" height="56" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== BOTTOM-LEFT: USER / GAMER USE CASES ==================== -->
+        <mxCell id="uc06" value="&lt;b&gt;UC06&lt;/b&gt;&lt;br&gt;Kelola Profil &amp;amp; Upload Avatar" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="275" y="535" width="245" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc07" value="&lt;b&gt;UC07&lt;/b&gt;&lt;br&gt;Kelola Backlog Game (CRUDS)&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#475569&quot;&gt;(Wishlist / Playing / Completed / Dropped)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="275" y="615" width="245" height="64" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc08" value="&lt;b&gt;UC08&lt;/b&gt;&lt;br&gt;Kelola Catatan Progres (CRUDS)&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#475569&quot;&gt;(Termasuk Upload Screenshot)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="275" y="715" width="245" height="62" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc09" value="&lt;b&gt;UC09&lt;/b&gt;&lt;br&gt;Kelola Review Pribadi (CRUDS)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="275" y="810" width="245" height="56" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== RIGHT: ADMIN USE CASES ==================== -->
+        <mxCell id="uc10" value="&lt;b&gt;UC10&lt;/b&gt;&lt;br&gt;Kelola Katalog Game (CRUDS)&lt;br&gt;&lt;font style=&quot;font-size:9px&quot; color=&quot;#78350f&quot;&gt;(Termasuk Upload Cover)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#b45309;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="765" y="150" width="250" height="62" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc11" value="&lt;b&gt;UC11&lt;/b&gt;&lt;br&gt;Kelola Genre Game (CRUDS)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#b45309;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="765" y="245" width="250" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc12" value="&lt;b&gt;UC12&lt;/b&gt;&lt;br&gt;Moderasi / Hapus Review Melanggar" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#b45309;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="765" y="555" width="250" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc13" value="&lt;b&gt;UC13&lt;/b&gt;&lt;br&gt;Kelola Data Pengguna &amp;amp; Role" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#b45309;strokeWidth=1.5;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="765" y="655" width="250" height="56" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ASSOCIATIONS: GUEST ==================== -->
+        <mxCell id="e_guest_uc01" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.4;" edge="1" parent="1" source="actor_guest" target="uc01">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_guest_uc02" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.4;" edge="1" parent="1" source="actor_guest" target="uc02">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_guest_uc03" style="endArrow=none;html=1;strokeColor=#475569;strokeWidth=1.4;" edge="1" parent="1" source="actor_guest" target="uc03">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ASSOCIATIONS: USER / GAMER ==================== -->
+        <!-- User inherits Guest read capabilities via direct association to UC02, UC03 -->
+        <mxCell id="e_user_uc02" style="endArrow=none;html=1;strokeColor=#1d4ed8;strokeWidth=1.2;dashed=1;" edge="1" parent="1" source="actor_user" target="uc02">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_user_uc03" style="endArrow=none;html=1;strokeColor=#1d4ed8;strokeWidth=1.2;dashed=1;" edge="1" parent="1" source="actor_user" target="uc03">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_user_uc04" style="endArrow=none;html=1;strokeColor=#0369a1;strokeWidth=1.4;" edge="1" parent="1" source="actor_user" target="uc04">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_user_uc05" style="endArrow=none;html=1;strokeColor=#0369a1;strokeWidth=1.4;" edge="1" parent="1" source="actor_user" target="uc05">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_user_uc06" style="endArrow=none;html=1;strokeColor=#1d4ed8;strokeWidth=1.4;" edge="1" parent="1" source="actor_user" target="uc06">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_user_uc07" style="endArrow=none;html=1;strokeColor=#1d4ed8;strokeWidth=1.4;" edge="1" parent="1" source="actor_user" target="uc07">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_user_uc08" style="endArrow=none;html=1;strokeColor=#1d4ed8;strokeWidth=1.4;" edge="1" parent="1" source="actor_user" target="uc08">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_user_uc09" style="endArrow=none;html=1;strokeColor=#1d4ed8;strokeWidth=1.4;" edge="1" parent="1" source="actor_user" target="uc09">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ASSOCIATIONS: ADMIN ==================== -->
+        <mxCell id="e_admin_uc04" style="endArrow=none;html=1;strokeColor=#0369a1;strokeWidth=1.4;" edge="1" parent="1" source="actor_admin" target="uc04">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_uc05" style="endArrow=none;html=1;strokeColor=#0369a1;strokeWidth=1.4;" edge="1" parent="1" source="actor_admin" target="uc05">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_uc10" style="endArrow=none;html=1;strokeColor=#b45309;strokeWidth=1.4;" edge="1" parent="1" source="actor_admin" target="uc10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_uc11" style="endArrow=none;html=1;strokeColor=#b45309;strokeWidth=1.4;" edge="1" parent="1" source="actor_admin" target="uc11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_uc12" style="endArrow=none;html=1;strokeColor=#b45309;strokeWidth=1.4;" edge="1" parent="1" source="actor_admin" target="uc12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_uc13" style="endArrow=none;html=1;strokeColor=#b45309;strokeWidth=1.4;" edge="1" parent="1" source="actor_admin" target="uc13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== INCLUDE / EXTEND ==================== -->
+        <!-- UC08 (Catatan Progres) <<extend>> UC07 (Backlog Game) -->
+        <mxCell id="rel_extend_progress" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;endArrow=open;endSize=10;strokeColor=#1d4ed8;strokeWidth=1.3;fontSize=10;labelBackgroundColor=#f8fafc;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="uc08" target="uc07">
+          <mxGeometry x="0.05" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="575" y="746" />
+              <mxPoint x="575" y="647" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Legend Box -->
+        <mxCell id="uc_legend" value="&lt;b&gt;Catatan Akses &amp;amp; Fitur CRUDS&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div align=&quot;left&quot; style=&quot;font-size:10px;line-height:1.45&quot;&gt;• &lt;b&gt;Guest:&lt;/b&gt; Akses endpoint publik (Register, Katalog, Review)&lt;br&gt;• &lt;b&gt;User (JWT):&lt;/b&gt; CRUDS Backlog, Catatan Progres, Review Pribadi, Profil&lt;br&gt;• &lt;b&gt;Admin (JWT + Role):&lt;/b&gt; CRUDS Master Game &amp;amp; Genre, Moderasi Review&lt;br&gt;• &lt;b&gt;CRUDS:&lt;/b&gt; Create, Read, Update, Delete, Search&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#94a3b8;fontColor=#1e293b;align=center;verticalAlign=top;spacing=8;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="665" y="760" width="360" height="118" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
