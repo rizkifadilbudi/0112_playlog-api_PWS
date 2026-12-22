@@ -1,0 +1,291 @@
+<mxfile host="app.diagrams.net" modified="2026-12-22T13:40:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="playlog-erd" name="ERD - PlayLog API">
+    <mxGraphModel dx="1422" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1480" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="title_banner" value="&lt;b style=&quot;font-size:18px&quot;&gt;PlayLog API — Entity Relationship Diagram (ERD)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot; color=&quot;#dbeafe&quot;&gt;Tracker Backlog Game &amp;amp; Review Komunitas (PostgreSQL + Sequelize ORM)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e3a5f;strokeColor=#0f172a;fontColor=#ffffff;align=center;verticalAlign=middle;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1380" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== 1. REFRESH_TOKENS ==================== -->
+        <mxCell id="tbl_refresh_tokens" value="refresh_tokens" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#334155;strokeColor=#1e293b;fontColor=#ffffff;rounded=1;arcSize=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="260" height="192" as="geometry" />
+        </mxCell>
+        <mxCell id="rt_1" value="&lt;b&gt;PK&lt;/b&gt;  id : SERIAL" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_refresh_tokens">
+          <mxGeometry y="30" width="260" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="rt_2" value="&lt;b&gt;FK&lt;/b&gt;  user_id : INT (NOT NULL)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_refresh_tokens">
+          <mxGeometry y="57" width="260" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="rt_3" value="&lt;b&gt;UQ&lt;/b&gt;  token : TEXT (NOT NULL)" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_refresh_tokens">
+          <mxGeometry y="84" width="260" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="rt_4" value="      expires_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_refresh_tokens">
+          <mxGeometry y="111" width="260" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="rt_5" value="      revoked : BOOLEAN (default: false)" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_refresh_tokens">
+          <mxGeometry y="138" width="260" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="rt_6" value="      created_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_refresh_tokens">
+          <mxGeometry y="165" width="260" height="27" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== 2. USERS ==================== -->
+        <mxCell id="tbl_users" value="users" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#1e3a5f;strokeColor=#0f172a;fontColor=#ffffff;rounded=1;arcSize=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="410" y="110" width="280" height="273" as="geometry" />
+        </mxCell>
+        <mxCell id="u_1" value="&lt;b&gt;PK&lt;/b&gt;  id : SERIAL" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_users">
+          <mxGeometry y="30" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="u_2" value="&lt;b&gt;UQ&lt;/b&gt;  username : VARCHAR(50) NOT NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_users">
+          <mxGeometry y="57" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="u_3" value="&lt;b&gt;UQ&lt;/b&gt;  email : VARCHAR(100) NOT NULL" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_users">
+          <mxGeometry y="84" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="u_4" value="      password_hash : VARCHAR(255)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_users">
+          <mxGeometry y="111" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="u_5" value="      role : ENUM('user','admin')" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_users">
+          <mxGeometry y="138" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="u_6" value="      avatar_url : VARCHAR(255) NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_users">
+          <mxGeometry y="165" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="u_7" value="      bio : TEXT NULL" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_users">
+          <mxGeometry y="192" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="u_8" value="      created_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_users">
+          <mxGeometry y="219" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="u_9" value="      updated_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_users">
+          <mxGeometry y="246" width="280" height="27" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== 3. GAMES ==================== -->
+        <mxCell id="tbl_games" value="games" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#1e3a5f;strokeColor=#0f172a;fontColor=#ffffff;rounded=1;arcSize=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="810" y="110" width="280" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="g_1" value="&lt;b&gt;PK&lt;/b&gt;  id : SERIAL" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_games">
+          <mxGeometry y="30" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="g_2" value="      title : VARCHAR(150) NOT NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_games">
+          <mxGeometry y="57" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="g_3" value="      developer : VARCHAR(100) NOT NULL" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_games">
+          <mxGeometry y="84" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="g_4" value="      publisher : VARCHAR(100) NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_games">
+          <mxGeometry y="111" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="g_5" value="      platform : VARCHAR(80) NOT NULL" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_games">
+          <mxGeometry y="138" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="g_6" value="      release_year : INT NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_games">
+          <mxGeometry y="165" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="g_7" value="      description : TEXT NULL" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_games">
+          <mxGeometry y="192" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="g_8" value="      cover_url : VARCHAR(255) NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_games">
+          <mxGeometry y="219" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="g_9" value="&lt;b&gt;FK&lt;/b&gt;  created_by : INT NULL" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_games">
+          <mxGeometry y="246" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="g_10" value="      created_at / updated_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_games">
+          <mxGeometry y="273" width="280" height="27" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== 4. GENRES ==================== -->
+        <mxCell id="tbl_genres" value="genres" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#1e3a5f;strokeColor=#0f172a;fontColor=#ffffff;rounded=1;arcSize=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="110" width="230" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="gn_1" value="&lt;b&gt;PK&lt;/b&gt;  id : SERIAL" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_genres">
+          <mxGeometry y="30" width="230" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="gn_2" value="&lt;b&gt;UQ&lt;/b&gt;  name : VARCHAR(60)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_genres">
+          <mxGeometry y="57" width="230" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="gn_3" value="&lt;b&gt;UQ&lt;/b&gt;  slug : VARCHAR(60)" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_genres">
+          <mxGeometry y="84" width="230" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="gn_4" value="      created_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_genres">
+          <mxGeometry y="111" width="230" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="gn_5" value="      updated_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#f8fafc;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_genres">
+          <mxGeometry y="138" width="230" height="27" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== 5. GAME_GENRES (PIVOT M:N) ==================== -->
+        <mxCell id="tbl_game_genres" value="game_genres (Pivot M:N)" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#0f766e;strokeColor=#134e4a;fontColor=#ffffff;rounded=1;arcSize=6;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="340" width="230" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="gg_1" value="&lt;b&gt;PK, FK&lt;/b&gt;  game_id : INT" style="text;strokeColor=none;fillColor=#f0fdfa;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_game_genres">
+          <mxGeometry y="30" width="230" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="gg_2" value="&lt;b&gt;PK, FK&lt;/b&gt;  genre_id : INT" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_game_genres">
+          <mxGeometry y="58" width="230" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== 6. PROGRESS_NOTES ==================== -->
+        <mxCell id="tbl_progress_notes" value="progress_notes" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#1d4ed8;strokeColor=#1e3a8a;fontColor=#ffffff;rounded=1;arcSize=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="510" width="260" height="219" as="geometry" />
+        </mxCell>
+        <mxCell id="pn_1" value="&lt;b&gt;PK&lt;/b&gt;  id : SERIAL" style="text;strokeColor=none;fillColor=#eff6ff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_progress_notes">
+          <mxGeometry y="30" width="260" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="pn_2" value="&lt;b&gt;FK&lt;/b&gt;  play_log_id : INT (NOT NULL)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_progress_notes">
+          <mxGeometry y="57" width="260" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="pn_3" value="      title : VARCHAR(120) NOT NULL" style="text;strokeColor=none;fillColor=#eff6ff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_progress_notes">
+          <mxGeometry y="84" width="260" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="pn_4" value="      note : TEXT NOT NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_progress_notes">
+          <mxGeometry y="111" width="260" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="pn_5" value="      screenshot_url : VARCHAR(255) NULL" style="text;strokeColor=none;fillColor=#eff6ff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_progress_notes">
+          <mxGeometry y="138" width="260" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="pn_6" value="      logged_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_progress_notes">
+          <mxGeometry y="165" width="260" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="pn_7" value="      created_at / updated_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#eff6ff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_progress_notes">
+          <mxGeometry y="192" width="260" height="27" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== 7. PLAY_LOGS ==================== -->
+        <mxCell id="tbl_play_logs" value="play_logs" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#1d4ed8;strokeColor=#1e3a8a;fontColor=#ffffff;rounded=1;arcSize=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="410" y="490" width="290" height="273" as="geometry" />
+        </mxCell>
+        <mxCell id="pl_1" value="&lt;b&gt;PK&lt;/b&gt;  id : SERIAL" style="text;strokeColor=none;fillColor=#eff6ff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_play_logs">
+          <mxGeometry y="30" width="290" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="pl_2" value="&lt;b&gt;FK, UQ1&lt;/b&gt;  user_id : INT (NOT NULL)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_play_logs">
+          <mxGeometry y="57" width="290" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="pl_3" value="&lt;b&gt;FK, UQ1&lt;/b&gt;  game_id : INT (NOT NULL)" style="text;strokeColor=none;fillColor=#eff6ff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_play_logs">
+          <mxGeometry y="84" width="290" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="pl_4" value="      status : ENUM('wishlist','playing','completed','dropped')" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=10;html=1;" vertex="1" parent="tbl_play_logs">
+          <mxGeometry y="111" width="290" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="pl_5" value="      progress_percent : INT (0 - 100)" style="text;strokeColor=none;fillColor=#eff6ff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_play_logs">
+          <mxGeometry y="138" width="290" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="pl_6" value="      hours_played : DECIMAL(6,1)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_play_logs">
+          <mxGeometry y="165" width="290" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="pl_7" value="      started_at : DATE NULL" style="text;strokeColor=none;fillColor=#eff6ff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_play_logs">
+          <mxGeometry y="192" width="290" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="pl_8" value="      completed_at : DATE NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_play_logs">
+          <mxGeometry y="219" width="290" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="pl_9" value="      created_at / updated_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#eff6ff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_play_logs">
+          <mxGeometry y="246" width="290" height="27" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== 8. REVIEWS ==================== -->
+        <mxCell id="tbl_reviews" value="reviews" style="swimlane;fontStyle=1;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#b45309;strokeColor=#78350f;fontColor=#ffffff;rounded=1;arcSize=6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="810" y="490" width="280" height="246" as="geometry" />
+        </mxCell>
+        <mxCell id="rv_1" value="&lt;b&gt;PK&lt;/b&gt;  id : SERIAL" style="text;strokeColor=none;fillColor=#fffbeb;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_reviews">
+          <mxGeometry y="30" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="rv_2" value="&lt;b&gt;FK, UQ1&lt;/b&gt;  user_id : INT (NOT NULL)" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_reviews">
+          <mxGeometry y="57" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="rv_3" value="&lt;b&gt;FK, UQ1&lt;/b&gt;  game_id : INT (NOT NULL)" style="text;strokeColor=none;fillColor=#fffbeb;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_reviews">
+          <mxGeometry y="84" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="rv_4" value="      rating : INT (1 - 10) NOT NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_reviews">
+          <mxGeometry y="111" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="rv_5" value="      title : VARCHAR(150) NOT NULL" style="text;strokeColor=none;fillColor=#fffbeb;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_reviews">
+          <mxGeometry y="138" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="rv_6" value="      content : TEXT NOT NULL" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_reviews">
+          <mxGeometry y="165" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="rv_7" value="      is_spoiler : BOOLEAN (default: false)" style="text;strokeColor=none;fillColor=#fffbeb;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_reviews">
+          <mxGeometry y="192" width="280" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="rv_8" value="      created_at / updated_at : TIMESTAMP" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;html=1;" vertex="1" parent="tbl_reviews">
+          <mxGeometry y="219" width="280" height="27" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== LEGEND ==================== -->
+        <mxCell id="legend_box" value="&lt;b&gt;Keterangan &amp;amp; Ringkasan Relasi&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div align=&quot;left&quot; style=&quot;font-size:11px;line-height:1.5&quot;&gt;&lt;b&gt;PK&lt;/b&gt; = Primary Key &amp;nbsp;|&amp;nbsp; &lt;b&gt;FK&lt;/b&gt; = Foreign Key&lt;br&gt;&lt;b&gt;UQ&lt;/b&gt; = Unique &amp;nbsp;|&amp;nbsp; &lt;b&gt;UQ1&lt;/b&gt; = Composite Unique&lt;br&gt;&lt;br&gt;&lt;b&gt;Entitas Utama (6):&lt;/b&gt;&lt;br&gt;1. users (Auth + Role)&lt;br&gt;2. games (CRUDS #1 + Cover)&lt;br&gt;3. genres (CRUDS #2)&lt;br&gt;4. play_logs (CRUDS #3 Backlog)&lt;br&gt;5. progress_notes (CRUDS #4)&lt;br&gt;6. reviews (CRUDS #5 Komunitas)&lt;br&gt;&lt;br&gt;&lt;b&gt;Tabel Pendukung (2):&lt;/b&gt;&lt;br&gt;• refresh_tokens (JWT Refresh)&lt;br&gt;• game_genres (Pivot M:N)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#1e293b;align=center;verticalAlign=top;spacing=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="490" width="230" height="273" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== RELATIONSHIPS (CROW'S FOOT) ==================== -->
+
+        <!-- 1. users (1) to (0..N) refresh_tokens -->
+        <mxCell id="rel_users_rt" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#334155;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="tbl_users" target="tbl_refresh_tokens">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="410" y="200" as="sourcePoint" />
+            <mxPoint x="300" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 2. users (1) to (0..N) games (created_by) -->
+        <mxCell id="rel_users_games" value="1 : N (created_by)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#475569;dashed=1;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=10;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="tbl_users" target="tbl_games">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 3. genres (1) to (0..N) game_genres -->
+        <mxCell id="rel_genres_gg" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#0f766e;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="tbl_genres" target="tbl_game_genres">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 4. games (1) to (0..N) game_genres -->
+        <mxCell id="rel_games_gg" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#0f766e;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;exitX=1;exitY=0.82;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_games" target="tbl_game_genres">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 5. users (1) to (0..N) play_logs -->
+        <mxCell id="rel_users_pl" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#1d4ed8;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.34;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_users" target="tbl_play_logs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 6. games (1) to (0..N) reviews -->
+        <mxCell id="rel_games_rv" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#b45309;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.65;exitY=1;exitDx=0;exitDy=0;entryX=0.65;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_games" target="tbl_reviews">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 7. play_logs (1) to (0..N) progress_notes -->
+        <mxCell id="rel_pl_pn" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#1d4ed8;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_play_logs" target="tbl_progress_notes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 8. games (1) to (0..N) play_logs -->
+        <mxCell id="rel_games_pl" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#1d4ed8;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_games" target="tbl_play_logs">
+          <mxGeometry x="-0.15" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="880" y="450" />
+              <mxPoint x="628" y="450" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 9. users (1) to (0..N) reviews -->
+        <mxCell id="rel_users_rv" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1.5;strokeColor=#b45309;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tbl_users" target="tbl_reviews">
+          <mxGeometry x="0.15" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="620" y="425" />
+              <mxPoint x="880" y="425" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
